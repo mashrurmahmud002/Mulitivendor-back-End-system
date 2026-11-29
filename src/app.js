@@ -23,6 +23,8 @@ import Stripe from "stripe";
 
 import cartRouter from "./Router/cartRouter.js";
 import orderRouter from "./Router/OrderRouter.js";
+import productUpload from "./model/ProductUploadModel.js";
+import cart from "./model/CartModle.js";
 
 
 
@@ -97,28 +99,86 @@ app.get('/', (req,res)=>{
 
 
 app.post('/create-checkout-session', async (req, res) => {
+ 
+ const {data} = req.body; 
+
+
+ const product = await cart.aggregate([{
+    $lookup:{
+        from:"productUpload",
+        localField:"productId",
+        foreignField:"_id",
+        as:"Products"
+    },
+   
+
+ },
+ {
+   $unwind:"$Products",
+    
+ }
+
+ 
+
+])
+ console.log(product,"product");
+
+ const line_items = product.map((item) => {
+  const firstImage = item?.Products?.imageArray?.[0];
+  const valid_image = firstImage?.startsWith("http");
+  console.log(valid_image,"valid image 123456");
+  return {
+    price_data: {
+      currency: "usd",
+      product_data: {
+        name: item?.Products?.title,
+        images: [item?.Products?.imageArray[0]],
+       
+      },
+      unit_amount: Math.round(Number(item?.price) * 100),
+    },
+    quantity: Number(item?.quantity),
+ }
+ }) 
+
+//  const cartdata = data?.data?.data?.cart;
+//  if (!Array.isArray(cartdata) || cartdata.length === 0) {
+//   return res.status(400).json({ error: "Cart data is empty or invalid" });
+// }
+
+//  console.log("I am here sir")
+
+//  const line_items = cartdata.map((item) => ({
+
+//    price_data:{
+//      currency: "usd",
+//      product_data:{
+//        name:item?.productId?.title,
+      
+       
+//        images:[item?.productId?.imageArray?.[0]],
+      
+
+
+//      },
+//      unit_amount: Math.round(Number(item?.price) * 100)
+//    },
+//    quantity:Number(item?.quantity),
+   
+//  }))
 try{
     const session = await stripe.checkout.sessions.create({
-    line_items: [
-        {
-          price_data: {
-            currency: 'usd',
-            product_data: {
-              name: 'Product Name',
-            },
-            unit_amount: 1000, // Amount in cents ($10.00)
-          },
-          quantity: 1,
-        },
-    ],
+    
     mode: 'payment',
-    success_url: 'http://localhost:5173/checkout?success=true',
-    cancel_url: 'http://localhost:5173/checkout?canceled=true',
+   
+    line_items,
+    success_url: 'http://localhost:5173/success',
+    cancel_url: 'http://localhost:5173/cancel',
     // Provide a name (for example, hosted_web_0001) to label this Checkout integration and measure its conversion independently
     
   });
 
-  res.redirect(303, session?.url)
+  res.json({ id: session?.url });
 
 }catch(error){
   res.status(500).json({ error: error.message });

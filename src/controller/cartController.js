@@ -1,4 +1,5 @@
 
+import mongoose from "mongoose";
 import cart from "../model/CartModle.js";
 import cartService from "../service/CartService.js";
 
@@ -104,7 +105,38 @@ export const deleteFromCart = async(req, res)=>{
 
 export const getSubtotal = async(req,res)=>{
     const {_id} = req?.user;
+    console.log(_id,"userid");
     const subtotal = await cartService.getSubtotal(_id);
+
+    if(subtotal){
+        
+        const totalRevenue = await cart.aggregate([
+            {
+               $match:{userId: new mongoose.Types.ObjectId(_id)}
+            },
+            
+            
+            {
+                $group:{
+                    _id:null,
+                    subtotal:{$sum:{
+                        $multiply:["$price","$quantity"]
+                    }}
+                }
+            },
+            {
+                $unwind:"$subtotal"
+            },
+            { $project: { _id: 0, subtotal: 1 } },
+
+        ])
+        const subtotal = totalRevenue[0]?.subtotal ?? 0;
+        
+        return res.status(200).json({message:"Subtotal fetched successfully", success:true, data:{ subtotal}});
+    }
+    else{
+        return res.status(400).json({message:"Subtotal not fetched", success:false});
+    }
    
 }
 
