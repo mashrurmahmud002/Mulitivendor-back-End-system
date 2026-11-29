@@ -2,8 +2,9 @@
 
 import cart from "../model/CartModle.js";
 
-export const addToCart = async(userId,productId)=>{
-    const cart1 = await cart.create({userId,productId});
+export const addToCart = async(userId,productId,price)=>{
+    const cart1 = await cart.create({userId,productId,price});
+    console.log(cart1, "Are you hgapp");
     return cart1;
 }
 
@@ -20,9 +21,14 @@ export const deleteFromCart = async(productId)=>{
 
 export const updateCart = async(id,quantity)=>{
     
-        const cart1 = await cart.findOneAndUpdate({_id:id},{quantity},{returnDocument:"after",runValidators: true});
-        return cart1;
+ const cart1 = await cart.findOneAndUpdate({_id:id},{quantity},{returnDocument:"after",runValidators: true});
+ return cart1;
     
+}
+
+export const getSubtotal = async(userId)=>{
+    const cart1 = await cart.findOne({userId:userId});
+    return cart1;
 }
 
 
@@ -30,5 +36,6 @@ export default {
     addToCart,
     getUserCart,
     deleteFromCart,
-    updateCart
+    updateCart,
+    getSubtotal
 }

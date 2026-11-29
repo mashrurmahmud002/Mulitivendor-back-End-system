@@ -1,8 +1,8 @@
 
 import cartRepo from "../repository/CartRepository.js"
 
-export const addToCart = async(userId,productId)=>{
-    const cart = await cartRepo.addToCart(userId,productId);
+export const addToCart = async(userId,productId, price)=>{
+    const cart = await cartRepo.addToCart(userId,productId,price);
     return cart;
 }
 
@@ -21,11 +21,18 @@ export const updateCart = async(id,quantity)=>{
     return cart 
 }
 
+export const getSubtotal = async(userId)=>{
+    const cart = await cartRepo.getSubtotal(userId);    
+    return cart;
+    
+}
+
 
 
 export default {
     addToCart,
     getUserCart,
     deleteFromCart,
-    updateCart
+    updateCart,
+    getSubtotal
 }

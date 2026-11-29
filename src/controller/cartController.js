@@ -3,7 +3,8 @@ import cart from "../model/CartModle.js";
 import cartService from "../service/CartService.js";
 
 export const addToCart = async(req,res)=>{
-    const  {userId, productId} = req.body;
+    const  {userId, productId, price} = req.body;
+    console.log(price,"price");
     
 
    
@@ -18,7 +19,7 @@ export const addToCart = async(req,res)=>{
     }
 
     if(userId && productId){
-        const cart1 = await cartService.addToCart(userId,productId);
+        const cart1 = await cartService.addToCart(userId,productId,price);
         
         return res.status(200).json({message:"Product added to cart successfully", success:true, data:{cart1}});
 
@@ -101,6 +102,16 @@ export const deleteFromCart = async(req, res)=>{
 }
 
 
+export const getSubtotal = async(req,res)=>{
+    const {_id} = req?.user;
+    const subtotal = await cartService.getSubtotal(_id);
+   
+}
+
+
+
+
+
 export const getUserCartlength = async(req, res)=>{
     console.log("Hello i am cart length")
     const cartItemLength = await cart.find({userId:req.user?._id}).countDocuments();
@@ -117,5 +128,6 @@ export default {
     getUserCart,
     deleteFromCart,
     getUserCartlength,
-    updateCart 
+    updateCart,
+    getSubtotal
 }
