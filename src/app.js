@@ -44,7 +44,8 @@ app.use(express.urlencoded({ extended: true }))
 
 const allowedOrigins = [
   'http://localhost:5173',                 // Your local frontend (change port if needed)
-  'https://multivendor-front-end-website.onrender.com'     // Your deployed frontend on Render
+      // Your deployed frontend on Render
+   process.env.FRONT_END_URL   
 ];
 
 app.use(cors({
@@ -172,8 +173,8 @@ try{
     mode: 'payment',
    
     line_items,
-    success_url: 'http://localhost:5173/success',
-    cancel_url: 'http://localhost:5173/cancel',
+    success_url: `${process.env.FRONT_END_URL}/success`,
+    cancel_url: `${process.env.FRONT_END_URL}/cancel`,
     // Provide a name (for example, hosted_web_0001) to label this Checkout integration and measure its conversion independently
     
   });
