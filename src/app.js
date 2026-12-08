@@ -25,6 +25,7 @@ import cartRouter from "./Router/cartRouter.js";
 import orderRouter from "./Router/OrderRouter.js";
 import productUpload from "./model/ProductUploadModel.js";
 import cart from "./model/CartModle.js";
+import { protectRouter } from "./middleWare/protect.js";
 
 
 
@@ -99,8 +100,9 @@ app.get('/', (req,res)=>{
 })
 
 
-app.post('/create-checkout-session', async (req, res) => {
+app.post('/create-checkout-session', protectRouter, async (req, res) => {
  
+  
  const {data} = req.body; 
 
 
