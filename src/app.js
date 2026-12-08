@@ -26,6 +26,7 @@ import orderRouter from "./Router/OrderRouter.js";
 import productUpload from "./model/ProductUploadModel.js";
 import cart from "./model/CartModle.js";
 import { protectRouter } from "./middleWare/protect.js";
+import wishListRouter from "./Router/WishListRouter.js";
 
 
 
@@ -82,7 +83,9 @@ app.use("/api/vendor-auth", vendorRouter );
 app.use('/api/vendor-product-upload', productUploadRouter);
 app.use('/api/vendor-product-add-to-cart', cartRouter);
 
-app.use('/api/order-data', orderRouter )
+app.use('/api/order-data', orderRouter );
+
+app.use('/api/wishList', wishListRouter );
 
 
 app.use("/api/auth", authRouter);
@@ -102,7 +105,7 @@ app.get('/', (req,res)=>{
 
 app.post('/create-checkout-session', protectRouter, async (req, res) => {
  
-  
+
  const {data} = req.body; 
 
 
