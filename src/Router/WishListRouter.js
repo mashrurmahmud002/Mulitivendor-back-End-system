@@ -7,7 +7,7 @@ const router = Router();
 
 router.post('/wishlist/toggle', protectRouter, wishListController.toggleWishlist);
 router.get('/wishlist', protectRouter, wishListController.getWishlist );
-router.delete('/wishlist/:productId', protectRouter, wishListController.removeFromWishlist);
+router.delete('/wishlist/:id', protectRouter, wishListController.removeFromWishlist);
 
 
 

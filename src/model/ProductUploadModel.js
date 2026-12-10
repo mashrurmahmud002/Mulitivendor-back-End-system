@@ -152,6 +152,13 @@ const productSchema = new mongoose.Schema(
         ref: "Vendor",
         
     },
+    wishlist: [
+   {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    },
+   ],
+   
 
    
 

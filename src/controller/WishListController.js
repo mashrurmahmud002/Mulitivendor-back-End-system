@@ -36,14 +36,24 @@ export const getWishlist = async (req, res) => {
 
 
 export const removeFromWishlist = async (req, res) => {
+  const id = req.params.id;
+  console.log(id, "ffrom removeFromWishList")
+
   try {
-    await Wishlist.deleteOne({ userId: req.user._id, productId: req.params.productId });
-    res.json({ success: true });
+    const deleted = await Wishlist.findByIdAndDelete(id);
+
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: "Wishlist item not found" });
+    }
+
+    return res.json({ success: true });
   } catch (err) {
-    res.status(500).json({ success: false, message: err.message });
+    if (err.name === "CastError") {
+      return res.status(400).json({ success: false, message: "Invalid ID format" });
+    }
+    return res.status(500).json({ success: false, message: err.message });
   }
 };
-
 
 export default {
     toggleWishlist,
