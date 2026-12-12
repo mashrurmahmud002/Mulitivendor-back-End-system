@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cart from "../model/CartModle.js";
 import cartService from "../service/CartService.js";
 
+
 export const addToCart = async(req,res)=>{
     const  {userId, productId, price} = req.body;
     console.log(price,"price");
@@ -70,6 +71,23 @@ export const getUserCart = async(req,res)=>{
 
 }
 
+export const getUserCart_User = async(req,res)=>{
+    const {userId} = req.query;
+    const cart1 = await cartService.getUserCart_User(userId) ;
+    console.log(cart1,"Helllooooooooooooooooooo")
+    if(!cart1){
+        return res.status(500).json({
+            message:"Internal server Error"
+        })
+    }
+    return res.status(200).json({
+        messagge:"data fetched successfully",
+        data:{cart1}
+    })
+
+    
+
+}
 
 export const deleteFromCart = async(req, res)=>{
 
@@ -161,5 +179,6 @@ export default {
     deleteFromCart,
     getUserCartlength,
     updateCart,
-    getSubtotal
+    getSubtotal,
+    getUserCart_User
 }

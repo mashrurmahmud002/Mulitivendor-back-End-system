@@ -34,6 +34,21 @@ export const getWishlist = async (req, res) => {
   }
 };
 
+export const getWishListBasedOnUser = async(req,res)=>{
+  const {userId} = req.query;
+  try{
+     const items = await Wishlist.find({userId:userId}).populate("productId", "title price comparePrice imageArray urlSlug status")
+      .sort({ createdAt: -1 });
+      res.status(200).json({
+        message:"data fetched successfully",
+        success:true,
+        data:{items}
+      })
+  }catch(err){
+     console.log(err)
+  }
+}
+
 
 export const removeFromWishlist = async (req, res) => {
   const id = req.params.id;
@@ -58,7 +73,8 @@ export const removeFromWishlist = async (req, res) => {
 export default {
     toggleWishlist,
      getWishlist,
-     removeFromWishlist
+     removeFromWishlist,
+     getWishListBasedOnUser
 
 
 }

@@ -27,6 +27,11 @@ export const getSubtotal = async(userId)=>{
     
 }
 
+export const getUserCart_User = async(userId)=>{
+     const cart = await cartRepo.getUserCart_User(userId);
+     return cart
+}
+
 
 
 export default {
@@ -34,5 +39,6 @@ export default {
     getUserCart,
     deleteFromCart,
     updateCart,
-    getSubtotal
+    getSubtotal,
+    getUserCart_User
 }

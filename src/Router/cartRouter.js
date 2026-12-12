@@ -12,6 +12,7 @@ router.delete('/delete-from-cart/:id', protectRouter ,cartController.deleteFromC
 router.get('/get-cart-length', protectRouter ,cartController.getUserCartlength);
 router.put('/update-cart-product-quantity/:id', protectRouter ,cartController.updateCart);
 router.get('/get-subtotal', protectRouter, cartController.getSubtotal);
+router.get('/get-user-cart-user', protectRouter, cartController.getUserCart_User);
 
 
 

@@ -13,6 +13,11 @@ export const getUserCart = async()=>{
     return cart1;
 }
 
+export const getUserCart_User = async(userId)=>{
+     const cart1 = await cart.find({userId:userId});
+     return cart1
+}
+
 export const deleteFromCart = async(productId)=>{
     
     const cart1 = await cart.findByIdAndDelete(productId);
@@ -37,5 +42,7 @@ export default {
     getUserCart,
     deleteFromCart,
     updateCart,
-    getSubtotal
+    getSubtotal,
+    getUserCart_User 
+
 }
